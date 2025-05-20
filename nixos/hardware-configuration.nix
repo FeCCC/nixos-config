@@ -1,15 +1,15 @@
 # This is just an example, you should generate yours with nixos-generate-config and put it in here.
 {
+lib,
+...
+}:{
   # boot.loader.systemd-boot.enable = true;
 
-  fileSystems."/" = {
+  fileSystems."/" = lib.mkDefault {
     device = "/dev/sda1";
     fsType = "ext4";
   };
 
-  services.xserver.videoDrivers = [ "nvidia" ];
-  hardware.nvidia.open = true;
-
   # Set your system kind (needed for flakes)
-  nixpkgs.hostPlatform = "x86_64-linux";
+  nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
 }
