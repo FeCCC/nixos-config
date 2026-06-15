@@ -1,11 +1,6 @@
 {
-  config,
-  lib,
-  pkgs,
-  modulesPath,
   ...
 }:
-
 {
 
   boot.supportedFilesystems = [ "nfs" ];
