@@ -130,7 +130,7 @@
 
           webapp = {
             enabled = true;
-            host = "0.0.0.0"; # 局域网访问
+            host = "::";
             port = 9120;
           };
           display.language = "zh";
@@ -426,13 +426,12 @@
     # stateDir 同时是 hermes 的家目录，组可写会让 sshd StrictModes 拒绝登录。
     # tmpfiles 对同一路径只认第一条，mkBefore 让它排在 2770 之前。
     systemd.tmpfiles.rules = lib.mkBefore (
-      map (
-        p:
-        "d ${p} 2750 ${config.services.hermes-agent.user} ${config.services.hermes-agent.group} - -"
-      ) [
-        config.services.hermes-agent.stateDir
-        "${config.services.hermes-agent.stateDir}/.hermes"
-      ]
+      map
+        (p: "d ${p} 2750 ${config.services.hermes-agent.user} ${config.services.hermes-agent.group} - -")
+        [
+          config.services.hermes-agent.stateDir
+          "${config.services.hermes-agent.stateDir}/.hermes"
+        ]
     );
 
     sops.secrets.hermes-agent-restic-backup-password = { };
