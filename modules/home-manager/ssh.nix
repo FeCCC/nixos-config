@@ -39,12 +39,6 @@
       };
     };
 
-    sops.secrets.id_rsa_default_pub = {
-      path = "${config.home.homeDirectory}/.ssh/id_rsa_default.pub";
-    };
-    sops.secrets.id_rsa_default = {
-      path = "${config.home.homeDirectory}/.ssh/id_rsa_default";
-    };
     sops.secrets.id_ed25519_default_pub = {
       path = "${config.home.homeDirectory}/.ssh/id_ed25519_default.pub";
     };
