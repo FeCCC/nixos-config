@@ -247,6 +247,9 @@
             reasoning_overrides = {
               "deepseek-flash" = "max";
             };
+            tool_use_enforcement = false;
+            task_completion_guidance = false;
+            execution_guidance = false;
           };
           approvals = {
             mode = "smart";
