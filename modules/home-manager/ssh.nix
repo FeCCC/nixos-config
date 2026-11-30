@@ -57,11 +57,5 @@
     sops.secrets.id_git_feccc = {
       path = "${config.home.homeDirectory}/.ssh/id_git_feccc";
     };
-    sops.secrets.id_hexo_pub = {
-      path = "${config.home.homeDirectory}/.ssh/id_hexo.pub";
-    };
-    sops.secrets.id_hexo = {
-      path = "${config.home.homeDirectory}/.ssh/id_hexo";
-    };
   };
 }
