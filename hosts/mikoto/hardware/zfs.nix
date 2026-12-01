@@ -82,9 +82,9 @@
       frequent_period = 10; # 每10分钟
       frequently = 6; # 保留6个 = 1小时
       hourly = 24; # 保留24个 = 1天
-      daily = 31; # 保留31个 = 1个月
-      weekly = 7; # 保留7个，约为2个月
-      monthly = 12; # 保留12个 = 1年
+      daily = 14; # 保留14个 = 2周
+      weekly = 6; # 保留6个，1个半月
+      monthly = 0;
       autoprune = true;
     };
     # 白名单式：只快照列出的数据集，未列出的不拍
