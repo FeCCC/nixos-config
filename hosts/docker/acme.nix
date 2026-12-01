@@ -12,9 +12,8 @@ in
     certs.${domain} = {
       extraDomainNames = [ "*.${domain}" ];
       dnsProvider = "tencentcloud";
-      dnsPropagationCheck = true;
-      # 传播检查直查 DNSPod 权威，避免内网/递归缓存造成假已传播
-      dnsResolver = "111.13.13.35";
+      # 直查权威 NS，避开内网/递归缓存的假已传播
+      dnsAuthoritativePropagationCheck = true;
       environmentFile = config.sops.templates."acme-env".path;
       postRun = ''
         CERT_DOMAIN=${domain} /var/lib/cert-deploy.sh

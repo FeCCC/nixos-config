@@ -14,52 +14,58 @@
   config = lib.mkIf config.my_config.i2pd.enable {
     services.i2pd = {
       enable = true;
-      logLevel = "info";
-      enableIPv4 = true;
-      enableIPv6 = true;
-      floodfill = true;
-      reseed.verify = true;
-      yggdrasil.enable = true;
-      proto = {
+      settings = {
+        loglevel = "info";
+        ipv4 = true;
+        ipv6 = true;
+        floodfill = true;
+
+        reseed.verify = true;
+        meshnets.yggdrasil = true;
+
         http = {
-          enable = true;
+          enabled = true;
           address = "0.0.0.0";
           port = 7070;
-          strictHeaders = false;
+          strictheaders = false;
         };
-        httpProxy = {
-          enable = true;
+
+        httpproxy = {
+          enabled = true;
           address = "0.0.0.0";
           port = 4444;
-          # outproxy = "http://exit.stormycloud.i2p";
           outproxy = "http://outproxy.acetone.i2p";
         };
-        socksProxy = {
-          enable = true;
+
+        socksproxy = {
+          enabled = true;
           address = "0.0.0.0";
           port = 4447;
-          outproxyEnable = true;
+          # outproxy.enabled 与地址键 outproxy 同名，同名不能既是标量又是集合，只能写成字符串键
+          "outproxy.enabled" = true;
           outproxy = "localhost";
-          outproxyPort = 9050;
+          outproxyport = 9050;
         };
+
         sam = {
-          enable = true;
+          enabled = true;
           port = 7656;
         };
+
         i2cp = {
-          enable = true;
+          enabled = true;
           port = 7654;
         };
       };
     };
 
-    # nixpkgs 模块无 extraConfig(#228182)、包也不安装 contrib/certificates,
-    # 而 reseed.verify=true 需要它们。switch 时直接铺进 datadir。
+    # 模块不随包安装 contrib/certificates，reseed.verify 需要它们；
+    # 服务以 DynamicUser 运行，switch 阶段没有静态 i2pd 用户，文件只需可读
     system.activationScripts.i2pd-certs = {
       text = ''
         mkdir -p /var/lib/i2pd/certificates
         cp -r ${pkgs.i2pd.src}/contrib/certificates/. /var/lib/i2pd/certificates/
-        chown -R i2pd:i2pd /var/lib/i2pd/certificates
+        chmod -R a+r /var/lib/i2pd/certificates
       '';
       deps = [ ];
     };
