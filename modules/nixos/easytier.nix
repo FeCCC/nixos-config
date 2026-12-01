@@ -15,6 +15,15 @@
     };
   };
 
+  # Magic DNS 的域名由 100.100.100.101 应答，其余域名仍走 NetworkManager 的下发 DNS
+  services.resolved.enable = true;
+  networking.networkmanager.dns = "systemd-resolved";
+
+  services.resolved.settings.Resolve = {
+    DNS = [ "100.100.100.101" ];
+    Domains = [ "~et.internal" ];
+  };
+
   services.easytier = {
     enable = true;
     instances.default = {
@@ -42,7 +51,13 @@
           private_mode = true;
         };
       };
-      extraArgs = [ "--secure-mode" ];
+      extraArgs = [
+        "--secure-mode"
+        "--accept-dns"
+        "true"
+        "--tld-dns-zone"
+        "et.internal."
+      ];
     };
   };
 
