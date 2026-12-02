@@ -43,6 +43,7 @@
   my_config.netdata.parentHost = "mikoto.local";
   my_config.i2pd.enable = true;
   my_config.tor.enable = true;
+  my_config.yggdrasil.enable = true;
 
   services.syncthing.enable = lib.mkForce false;
 
