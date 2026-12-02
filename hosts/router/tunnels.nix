@@ -69,26 +69,22 @@ in
   # 把 wg0 当 LAN 成员处理
   networking.firewall.trustedInterfaces = [ "wg0" ];
 
-  services.yggdrasil = {
-    enable = true;
+  services.yggdrasil.settings = {
+    # 共享配置的 peer 列表照抄，只去掉指向自己的那条
+    Peers = lib.mkForce [
+      "quic://${config.my_config.fabric.vps}:7777"
+      "tls://ygg-tw.lxak.net:443"
+      "tls://cowgl.tech:1337"
+      "tls://ygg5.mk16.de:1338?key=0000009611ae5391dc0aceea9f3fa6a0dc1279f4306059339e84bfb8b74d2f9b"
+      "tcp://pp1.ygg.sy.sa:8441"
+      "tls://ygg.ace.ctrl-c.liu.se:9999?key=5636b3af4738c3998284c4805d91209cab38921159c66a6f359f3f692af1c908"
+      "tls://yg-tyo.magicum.net:32333"
+      "tls://asia.deinfra.org:15015"
+      "tls://mn.us.ygg.triplebit.org:993"
+    ];
 
-    settings = {
-      # 共享配置的 peer 列表照抄，只去掉指向自己的那条
-      Peers = lib.mkForce [
-        "quic://${config.my_config.fabric.vps}:7777"
-        "tls://ygg-tw.lxak.net:443"
-        "tls://cowgl.tech:1337"
-        "tls://ygg5.mk16.de:1338?key=0000009611ae5391dc0aceea9f3fa6a0dc1279f4306059339e84bfb8b74d2f9b"
-        "tcp://pp1.ygg.sy.sa:8441"
-        "tls://ygg.ace.ctrl-c.liu.se:9999?key=5636b3af4738c3998284c4805d91209cab38921159c66a6f359f3f692af1c908"
-        "tls://yg-tyo.magicum.net:32333"
-        "tls://asia.deinfra.org:15015"
-        "tls://mn.us.ygg.triplebit.org:993"
-      ];
-
-      # 共享配置不自带监听，这里对外收对端
-      Listen = lib.mkForce [ "tls://[::]:7777" ];
-    };
+    # 共享配置不自带监听，这里对外收对端
+    Listen = lib.mkForce [ "tls://[::]:7777" ];
   };
 
   services.easytier = {
