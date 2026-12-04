@@ -37,6 +37,7 @@ let
     "dysk"
     "dust"
     "python3"
+    "rustnet"
   ];
 in
 {
