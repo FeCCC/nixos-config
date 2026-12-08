@@ -34,7 +34,7 @@
           ControlMaster = "auto";
           ControlPath = "~/.ssh/master-%r@%n:%p";
           ControlPersist = "no";
-          IdentityFile = "~/.ssh/id_ed25519_default";
+          IdentityFile = "~/.ssh/id_mldsa44_ed25519_default";
         };
       };
     };
@@ -44,6 +44,12 @@
     };
     sops.secrets.id_ed25519_default = {
       path = "${config.home.homeDirectory}/.ssh/id_ed25519_default";
+    };
+    sops.secrets.id_mldsa44_ed25519_default_pub = {
+      path = "${config.home.homeDirectory}/.ssh/id_mldsa44_ed25519_default.pub";
+    };
+    sops.secrets.id_mldsa44_ed25519_default = {
+      path = "${config.home.homeDirectory}/.ssh/id_mldsa44_ed25519_default";
     };
     sops.secrets.id_github_pub = {
       path = "${config.home.homeDirectory}/.ssh/id_github.pub";
