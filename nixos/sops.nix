@@ -8,7 +8,7 @@
     inputs.sops-nix.nixosModules.sops
   ];
   sops.defaultSopsFile = ../secrets/secrets.yaml;
-  sops.age.keyFile = "/var/lib/sops-keys";
+  sops.age.keyFile = "/var/lib/sops-keys-pq";
 
   sops.secrets.miku_password.neededForUsers = true;
 

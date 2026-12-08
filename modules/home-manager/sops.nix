@@ -6,7 +6,7 @@
 }:
 {
   sops.defaultSopsFile = ../../secrets/secrets.yaml;
-  sops.age.keyFile = "${config.xdg.configHome}/sops/age/keys.txt";
+  sops.age.keyFile = "${config.xdg.configHome}/sops/age/pq.txt";
 
   sops.secrets.sops_keys_init = {
     path = "${config.xdg.configHome}/sops/sops_keys_init.sh";
