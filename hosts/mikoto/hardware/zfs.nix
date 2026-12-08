@@ -99,7 +99,7 @@
   };
 
   sops.templates."syncoid-ssh-key" = {
-    content = config.sops.placeholder.id_ed25519_default;
+    content = config.sops.placeholder.id_mldsa44_ed25519_default;
     owner = "syncoid";
     mode = "0600";
   };

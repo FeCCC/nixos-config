@@ -39,12 +39,6 @@
       };
     };
 
-    sops.secrets.id_ed25519_default_pub = {
-      path = "${config.home.homeDirectory}/.ssh/id_ed25519_default.pub";
-    };
-    sops.secrets.id_ed25519_default = {
-      path = "${config.home.homeDirectory}/.ssh/id_ed25519_default";
-    };
     sops.secrets.id_mldsa44_ed25519_default_pub = {
       path = "${config.home.homeDirectory}/.ssh/id_mldsa44_ed25519_default.pub";
     };
