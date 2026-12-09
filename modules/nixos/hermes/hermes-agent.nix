@@ -126,7 +126,7 @@
         hermes-config = {
           timezone = "Asia/Shanghai";
 
-          _config_version = 52; # Hermes config schema 版本
+          _config_version = 57; # Hermes config schema 版本
 
           webapp = {
             enabled = true;
