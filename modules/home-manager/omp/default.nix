@@ -34,55 +34,57 @@ let
   agencyPersonas = inputs.agency-personas.packages.${pkgs.stdenv.hostPlatform.system}.default;
 in
 {
-  home.packages = [ omp-wrapped ];
+  config = lib.mkIf config.my_config.aiTools.enable {
+    home.packages = [ omp-wrapped ];
 
-  sops.secrets.new_api_key = { };
-  sops.secrets.new_api_base_url_for_openai = { };
+    sops.secrets.new_api_key = { };
+    sops.secrets.new_api_base_url_for_openai = { };
 
-  # config.yml 必须是真实可写文件：omp 在 spawn 子代理时会在 config.yml
-  # 同目录写 `omp-config.yml.<pid>.<uuid>.tmp` 临时配置。xdg.configFile 的
-  # source 是 /nix/store 符号链接，omp 解析后在只读 store 目录创建临时文件
-  # → EROFS → 所有 task 子代理 preflight 失败。
-  # 改用 activation 复制为真实文件。
-  home.activation.ompWritableConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    mkdir -p ${config.xdg.configHome}/omp/agent
-    install -m 600 ${yamlFormat.generate "omp-config.yml" ompCfg.appConfig} ${config.xdg.configHome}/omp/agent/config.yml
-  '';
+    # config.yml 必须是真实可写文件：omp 在 spawn 子代理时会在 config.yml
+    # 同目录写 `omp-config.yml.<pid>.<uuid>.tmp` 临时配置。xdg.configFile 的
+    # source 是 /nix/store 符号链接，omp 解析后在只读 store 目录创建临时文件
+    # → EROFS → 所有 task 子代理 preflight 失败。
+    # 改用 activation 复制为真实文件。
+    home.activation.ompWritableConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      mkdir -p ${config.xdg.configHome}/omp/agent
+      install -m 600 ${yamlFormat.generate "omp-config.yml" ompCfg.appConfig} ${config.xdg.configHome}/omp/agent/config.yml
+    '';
 
-  xdg.configFile = {
-    "omp/agent/mcp.json".text = builtins.toJSON {
-      mcpServers.codebase-memory-mcp = {
-        type = "stdio";
-        command = "${
-          inputs.codebase-memory-mcp.packages.${pkgs.stdenv.hostPlatform.system}.default
-        }/bin/codebase-memory-mcp";
+    xdg.configFile = {
+      "omp/agent/mcp.json".text = builtins.toJSON {
+        mcpServers.codebase-memory-mcp = {
+          type = "stdio";
+          command = "${
+            inputs.codebase-memory-mcp.packages.${pkgs.stdenv.hostPlatform.system}.default
+          }/bin/codebase-memory-mcp";
+        };
       };
-    };
-    # skills — superpowers + cc-skills 合并
-    "omp/agent/skills" = {
-      source = pkgs.symlinkJoin {
-        name = "omp-skills-merged";
-        paths = [
-          (inputs.superpowers + "/skills")
-          (inputs.cc-skills + "/skills")
-          agencyPersonas
-        ];
+      # skills — superpowers + cc-skills 合并
+      "omp/agent/skills" = {
+        source = pkgs.symlinkJoin {
+          name = "omp-skills-merged";
+          paths = [
+            (inputs.superpowers + "/skills")
+            (inputs.cc-skills + "/skills")
+            agencyPersonas
+          ];
+        };
+        recursive = true;
       };
-      recursive = true;
+      # 正文与 opencode 共用 ../agent-prompts/ 下的源文件，此处只加标题
+      "omp/agent/AGENTS.md".text =
+        "# Code Search — codebase-memory-mcp\n\n"
+        + builtins.readFile ../agent-prompts/codebase-memory-mcp.md;
+      "omp/agent/RULES.md".text =
+        "# 交互纪律\n\n"
+        + builtins.readFile ./rules.extra.md
+        + "\n"
+        + builtins.readFile ../agent-prompts/rules.md;
     };
-    # 正文与 opencode 共用 ../agent-prompts/ 下的源文件，此处只加标题
-    "omp/agent/AGENTS.md".text =
-      "# Code Search — codebase-memory-mcp\n\n"
-      + builtins.readFile ../agent-prompts/codebase-memory-mcp.md;
-    "omp/agent/RULES.md".text =
-      "# 交互纪律\n\n"
-      + builtins.readFile ./rules.extra.md
-      + "\n"
-      + builtins.readFile ../agent-prompts/rules.md;
-  };
 
-  sops.templates."omp-models-yml" = {
-    path = "${config.xdg.configHome}/omp/agent/models.yml";
-    content = builtins.readFile (yamlFormat.generate "omp-models.yml" ompCfg.modelsConfig);
+    sops.templates."omp-models-yml" = {
+      path = "${config.xdg.configHome}/omp/agent/models.yml";
+      content = builtins.readFile (yamlFormat.generate "omp-models.yml" ompCfg.modelsConfig);
+    };
   };
 }
