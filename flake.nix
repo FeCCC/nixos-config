@@ -228,7 +228,7 @@
         wsl-miku = mkNixOSConfiguration { modules = [ ./hosts/wsl/miku.nix ]; };
         wsl-thinkbook-x = mkNixOSConfiguration { modules = [ ./hosts/wsl/thinkbook-x.nix ]; };
         wsl-gn = mkNixOSConfiguration { modules = [ ./hosts/wsl/gn.nix ]; };
-        nixos-server = mkNixOSConfiguration { modules = [ ./hosts/server.nix ]; };
+        nixos-server = mkNixOSConfiguration { modules = [ ./hosts/server ]; };
         nixos-ThinkPad-E470 = mkNixOSConfiguration { modules = [ ./hosts/e470 ]; };
         docker = mkNixOSConfiguration { modules = [ ./hosts/docker ]; };
         mikoto = mkNixOSConfiguration { modules = [ ./hosts/mikoto ]; };
