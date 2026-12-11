@@ -34,6 +34,7 @@
           ControlMaster = "auto";
           ControlPath = "~/.ssh/master-%r@%n:%p";
           ControlPersist = "no";
+          HostKeyAlgorithms = "^ssh-mldsa44-ed25519";
           IdentityFile = "~/.ssh/id_mldsa44_ed25519_default";
         };
       };
