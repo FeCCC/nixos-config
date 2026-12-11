@@ -13,7 +13,14 @@
     };
   };
 
-  services.easytier.instances.default.extraArgs = [ "--relay-network-whitelist" ];
+  services.easytier.instances.default = {
+    settings = {
+      peers = lib.mkForce [ ];
+      dhcp = lib.mkForce false;
+      ipv4 = lib.mkForce "10.126.126.1/24";
+    };
+    extraArgs = [ "--relay-network-whitelist" ];
+  };
 
   services.easytier.instances.gaming = {
     environmentFiles = [
@@ -22,7 +29,8 @@
 
     settings = {
       hostname = config.networking.hostName;
-      dhcp = true;
+      dhcp = false;
+      ipv4 = "10.125.125.1/24";
       listeners = [
         "tcp://0.0.0.0:11020"
         "udp://0.0.0.0:11020"
