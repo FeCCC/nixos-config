@@ -20,7 +20,7 @@
         ipv6 = true;
         floodfill = true;
 
-        reseed.verify = true;
+        # reseed.verify = true;
         meshnets.yggdrasil = config.my_config.yggdrasil.enable;
 
         http = {
