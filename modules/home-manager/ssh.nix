@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   ...
 }:
 {
@@ -34,18 +35,27 @@
           ControlMaster = "auto";
           ControlPath = "~/.ssh/master-%r@%n:%p";
           ControlPersist = "no";
-          HostKeyAlgorithms = "^ssh-mldsa44-ed25519";
-          IdentityFile = "~/.ssh/id_mldsa44_ed25519_default";
+          IdentityFile = "~/.ssh/id_ssh_default";
         };
       };
     };
 
-    sops.secrets.id_mldsa44_ed25519_default_pub = {
-      path = "${config.home.homeDirectory}/.ssh/id_mldsa44_ed25519_default.pub";
-    };
-    sops.secrets.id_mldsa44_ed25519_default = {
-      path = "${config.home.homeDirectory}/.ssh/id_mldsa44_ed25519_default";
-    };
+    # 不存在默认ssh key时自动生成
+    home.activation.sshDefaultKey = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      key="$HOME/.ssh/id_ssh_default"
+      if [ ! -s "$key" ]; then
+        mkdir -p "$HOME/.ssh"
+        chmod 700 "$HOME/.ssh"
+        rm -f "$key" "$key.pub"
+        ${pkgs.openssh}/bin/ssh-keygen \
+          -t mldsa44-ed25519 \
+          -C "${config.home.username}@$(${pkgs.coreutils}/bin/uname -n)" \
+          -N "" \
+          -f "$key"
+        chmod 600 "$key"
+      fi
+    '';
+
     sops.secrets.id_github_pub = {
       path = "${config.home.homeDirectory}/.ssh/id_github.pub";
     };

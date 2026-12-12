@@ -18,6 +18,7 @@ in
     ./easytier.nix
     ./mihomo
     ./windows-vm.nix
+    ./ssh.nix
   ]
   ++ scanPacks ../packs "nixos";
 
