@@ -757,6 +757,7 @@ in
       "RULE-SET,my_direct,🎯 全球直连"
       "RULE-SET,my_premium,💎 优选节点"
       "RULE-SET,zodgame,香港节点"
+      "RULE-SET,polymarket,香港节点"
       "RULE-SET,japan,日本节点"
       "RULE-SET,my_proxy,🚀 节点选择"
     ]
@@ -808,7 +809,6 @@ in
     ++ [
       "GEOSITE,google,🚀 节点选择"
       "GEOSITE,gfw,🚀 节点选择"
-      "RULE-SET,polymarket,香港节点"
       "RULE-SET,ProxyGFWlist,🚀 节点选择"
       "RULE-SET,proxy,🚀 节点选择"
     ]
