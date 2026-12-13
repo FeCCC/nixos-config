@@ -93,10 +93,10 @@
             ];
           }
           {
-            id = "orcarouter/Qwen3.8-27B-Uncensored:q4_K_M-262k";
-            name = "Qwen3.8-27b local";
-            contextWindow = 262000;
-            maxTokens = 131076;
+            id = "Qwen4-35B-A3B-Uncensored";
+            name = "Qwen4-35B-A3B-Uncensored";
+            contextWindow = 1000000;
+            maxTokens = 384000;
             input = [
               "text"
               "image"
