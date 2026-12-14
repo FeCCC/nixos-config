@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   ...
 }:
 
@@ -27,6 +28,7 @@
 
   services.easytier = {
     enable = true;
+    package = pkgs.easytier-fix;
     instances.default = {
       environmentFiles = [
         config.sops.templates."easytier-env".path
