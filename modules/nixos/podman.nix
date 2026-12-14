@@ -10,23 +10,28 @@
   };
 
   config = lib.mkIf config.my_config.podman.enable {
-    virtualisation.podman = {
-      enable = true;
-      # 默认网络默认关闭 DNS；compose 里按服务名互访需要打开
-      # 默认网络是纯 v4；开 v6 要连 subnets 一起给全，浅合并会整体替换该列表
-      defaultNetwork.settings = {
-        dns_enabled = true;
-        ipv6_enabled = true;
-        subnets = [
-          {
-            subnet = "10.88.0.0/16";
-            gateway = "10.88.0.1";
-          }
-          {
-            subnet = "fd00:88::/64";
-            gateway = "fd00:88::1";
-          }
-        ];
+    virtualisation = {
+      podman = {
+        enable = true;
+        # 默认网络默认关闭 DNS；compose 里按服务名互访需要打开
+        # 默认网络是纯 v4；开 v6 要连 subnets 一起给全，浅合并会整体替换该列表
+        defaultNetwork.settings = {
+          dns_enabled = true;
+          ipv6_enabled = true;
+          subnets = [
+            {
+              subnet = "10.88.0.0/16";
+              gateway = "10.88.0.1";
+            }
+            {
+              subnet = "fd00:88::/64";
+              gateway = "fd00:88::1";
+            }
+          ];
+        };
+      };
+      containers.registries.settings = {
+        "unqualified-search-registries" = [ "docker.io" ];
       };
     };
 
