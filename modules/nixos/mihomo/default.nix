@@ -4,19 +4,8 @@
   pkgs,
   ...
 }:
-let
-  mihomo-config = import ./config.nix;
-in
 {
   options.my_config.mihomo.enable = lib.mkEnableOption "enable mihomo TUN proxy";
-
-  options.my_config.mihomo.tunStack = lib.mkOption {
-    type = lib.types.enum [
-      "gvisor"
-      "system"
-    ];
-    default = "system";
-  };
 
   # 是否开放 mihomo 的监听端口
   options.my_config.mihomo.openFirewall = lib.mkOption {
@@ -47,14 +36,7 @@ in
     ];
 
     sops.templates.mihomo-config.content = builtins.readFile (
-      (pkgs.formats.yaml { }).generate "mihomo-config.yaml" (
-        mihomo-config
-        // {
-          tun = mihomo-config.tun // {
-            stack = config.my_config.mihomo.tunStack;
-          };
-        }
-      )
+      (pkgs.formats.yaml { }).generate "mihomo-config.yaml" (import ./config.nix)
     );
   };
 }

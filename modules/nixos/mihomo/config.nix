@@ -211,10 +211,7 @@ in
     ];
   };
 
-  tun = {
-    enable = true;
-    stack = "system";
-  };
+  tun.enable = true;
 
   # 订阅合集
   proxy-providers = {
