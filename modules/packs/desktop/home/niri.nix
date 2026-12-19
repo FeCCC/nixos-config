@@ -1,5 +1,8 @@
-{ inputs, ... }:
+{ pkgs, ... }:
 {
+  # 临时规避 niri-flake 自带的 niri 版本问题
+  programs.niri.package = pkgs.niri;
+
   # ── Niri 合成器设置 ──
   programs.niri.settings = {
     # ── 输入设备 ──
