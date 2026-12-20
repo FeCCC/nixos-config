@@ -70,6 +70,8 @@ in
         environment = {
           HINDSIGHT_API_LLM_PROVIDER = "openai";
           HINDSIGHT_API_LLM_MODEL = "deepseek-flash";
+          # 固定 worker id：容器重建会换 hostname，worker 回收只认自己的 id，不固定就会留下孤立的 processing 任务
+          HINDSIGHT_API_WORKER_ID = "mikoto-hindsight";
         };
 
         environmentFiles = [
