@@ -133,7 +133,16 @@
             host = "::";
             port = 9120;
           };
-          display.language = "zh";
+          display = {
+            language = "zh";
+            prompt_suggestions = false;
+            busy_input_mode = "interrupt"; # 新传入的消息中断当前操作并立即被处理
+          };
+          telemetry.shared_metrics = {
+            enabled = false;
+            send = false;
+            offer_version = 2;
+          };
           dashboard.basic_auth = {
             username = "miku";
             password_hash = config.sops.placeholder.hermes_dashboard_password_hash;
@@ -147,7 +156,6 @@
           plugins.auto_apply = true;
           delegation.prefix_stagger_seconds = 2;
 
-          display.busy_input_mode = "interrupt"; # 新传入的消息中断当前操作并立即被处理
           model = {
             provider = "new-api";
             default = "mimo-v2.6-flash";
