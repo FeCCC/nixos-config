@@ -135,7 +135,6 @@
           };
           display = {
             language = "zh";
-            prompt_suggestions = false;
             busy_input_mode = "interrupt"; # 新传入的消息中断当前操作并立即被处理
           };
           telemetry.shared_metrics = {
