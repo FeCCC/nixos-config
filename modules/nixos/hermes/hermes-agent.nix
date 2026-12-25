@@ -147,6 +147,15 @@
             language = "zh";
             busy_input_mode = "interrupt"; # 新传入的消息中断当前操作并立即被处理
           };
+          stt = {
+            provider = "local";
+            language = "zh";
+            local = {
+              model = "small";
+              language = "zh";
+              initial_prompt = "简体中文， English";
+            };
+          };
           telemetry.shared_metrics = {
             enabled = false;
             send = false;
