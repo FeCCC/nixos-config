@@ -123,10 +123,20 @@
     # 避免在 settings 中写入 base_url，防止明文存储
     sops.templates."hermes-agent-config" =
       let
+        # 从 hermes-agent 源码读当前 schema 版本
+        hermesConfigVersion =
+          let
+            lines = lib.splitString "\n" (
+              builtins.readFile "${inputs.hermes-agent.outPath}/hermes_cli/config_defaults.py"
+            );
+            line = lib.findFirst (l: lib.hasInfix "\"_config_version\"" l) "" lines;
+          in
+          lib.toInt (builtins.head (builtins.match ".*\"_config_version\": *([0-9]+).*" line));
+
         hermes-config = {
           timezone = "Asia/Shanghai";
 
-          _config_version = 59; # Hermes config schema 版本
+          _config_version = hermesConfigVersion;
 
           webapp = {
             enabled = true;
