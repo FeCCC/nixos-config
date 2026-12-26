@@ -283,14 +283,14 @@ in
       "香港节点"
     ])
     (mkSelect "🌍 国外媒体" allProxies)
-    (mkSelect "🌏 国内媒体" ([ "DIRECT" ] ++ allProxies))
-    (mkSelect "📢 谷歌FCM" ([ "DIRECT" ] ++ allProxies))
-    (mkSelect "Ⓜ️ 微软Bing" ([ "DIRECT" ] ++ allExceptSpecial))
-    (mkSelect "Ⓜ️ 微软云盘" ([ "DIRECT" ] ++ allExceptSpecial))
-    (mkSelect "Ⓜ️ 微软服务" ([ "DIRECT" ] ++ allExceptSpecial))
-    (mkSelect "🍎 苹果服务" ([ "DIRECT" ] ++ allExceptSpecial))
-    (mkSelect "🎮 游戏平台" ([ "DIRECT" ] ++ allExceptSpecial))
-    (mkSelect "🎶 网易音乐" ([ "DIRECT" ] ++ allExceptSpecial))
+    (mkSelect "🌏 国内媒体" allProxies)
+    (mkSelect "📢 谷歌FCM" allProxies)
+    (mkSelect "Ⓜ️ 微软Bing" allExceptSpecial)
+    (mkSelect "Ⓜ️ 微软云盘" allExceptSpecial)
+    (mkSelect "Ⓜ️ 微软服务" allExceptSpecial)
+    (mkSelect "🍎 苹果服务" allExceptSpecial)
+    (mkSelect "🎮 游戏平台" allExceptSpecial)
+    (mkSelect "🎶 网易音乐" allExceptSpecial)
     (mkSelect "🎯 全球直连" [
       "DIRECT"
       "🚀 节点选择"
