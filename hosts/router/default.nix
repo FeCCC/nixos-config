@@ -29,4 +29,9 @@
   my_config.desktop.enable = false;
   my_config.docker.enable = false;
   my_config.hermes-agent.enable = false;
+
+  my_config.netdata = {
+    enable = true;
+    parentHost = "mikoto.local";
+  };
 }
