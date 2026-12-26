@@ -1,19 +1,10 @@
-{
-  config,
-  lib,
-  pkgs,
-  ...
-}:
+{ lib, pkgs, ... }:
 let
   shared = import ../../modules/nixos/mihomo/config.nix;
 
-  mihomoConfig = shared // {
-    dns = shared.dns // {
-      listen = "0.0.0.0:7874";
-    };
-
-    tun = shared.tun // {
-      enable = true;
+  mihomoConfig = lib.recursiveUpdate shared {
+    dns.listen = "0.0.0.0:7874";
+    tun = {
       device = "utun";
       # 交给 mihomo 建立 ip rule、路由表和 utun 地址
       auto-route = true;
@@ -26,11 +17,15 @@ let
   };
 in
 {
-  services.mihomo = {
+  my_config.mihomo = {
     enable = true;
-    tunMode = true;
-    configFile = (pkgs.formats.yaml { }).generate "mihomo-config.yaml" mihomoConfig;
+    openFirewall = false;
   };
+
+  # 共享模块的 yaml 来自共享 config.nix；router 的 tun/dns 差异在这里覆盖模板内容
+  sops.templates.mihomo-config.content = lib.mkForce (
+    builtins.readFile ((pkgs.formats.yaml { }).generate "mihomo-config.yaml" mihomoConfig)
+  );
 
   # 让 fatal 退出的进程被拉起（geo 或订阅拉不到时 mihomo 直接退出）
   systemd.services.mihomo.serviceConfig = {

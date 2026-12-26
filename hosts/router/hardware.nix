@@ -1,20 +1,46 @@
-# router 硬件占位 —— 不是真机值。
-# 装机时用 nixos-generate-config 生成的内容整体替换本文件。build 通过 ≠ 能开机：
-# 下面的设备名和分区都是猜的。
 {
-  nixpkgs.hostPlatform = "x86_64-linux";
+  config,
+  lib,
+  modulesPath,
+  ...
+}:
+
+{
+  imports = [ (modulesPath + "/installer/scan/not-detected.nix") ];
+
+  boot.initrd.availableKernelModules = [
+    "xhci_pci"
+    "ahci"
+    "nvme"
+    "sdhci_pci"
+    "usb_storage"
+    "uas"
+  ];
+  boot.initrd.kernelModules = [ ];
+  boot.kernelModules = [ "kvm-intel" ];
+  boot.extraModulePackages = [ ];
 
   fileSystems."/" = {
-    device = "/dev/disk/by-label/nixos"; # 占位
+    device = "/dev/disk/by-uuid/b6738791-17b7-4af2-8712-21d9d59b5cd3";
     fsType = "ext4";
   };
 
   fileSystems."/boot" = {
-    device = "/dev/disk/by-label/ESP"; # 占位
+    device = "/dev/disk/by-uuid/0F27-D369";
     fsType = "vfat";
     options = [
       "fmask=0077"
       "dmask=0077"
     ];
   };
+
+  swapDevices = [
+    {
+      device = "/var/lib/swapfile";
+      size = 8192;
+    }
+  ];
+
+  nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
+  hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
 }

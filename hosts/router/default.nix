@@ -19,6 +19,13 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
+  boot.kernelParams = [
+    "zswap.enabled=1"
+    "zswap.compressor=zstd"
+  ];
+
+  boot.kernel.sysctl."vm.swappiness" = 100;
+
   my_config.desktop.enable = false;
   my_config.docker.enable = false;
   my_config.hermes-agent.enable = false;
