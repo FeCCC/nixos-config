@@ -64,7 +64,9 @@ in
 
   sops.secrets.wireguard_private_key = { };
 
-  networking.firewall.allowedUDPPorts = [ 51820 ];
+  networking.firewall.interfaces.${config.networking.nat.externalInterface}.allowedUDPPorts = [
+    51820
+  ];
 
   # 把 wg0 当 LAN 成员处理
   networking.firewall.trustedInterfaces = [ "wg0" ];

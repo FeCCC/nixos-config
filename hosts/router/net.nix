@@ -56,6 +56,16 @@
     # 用 ICMP/RST 拒绝，不静默丢弃
     rejectPackets = true;
 
+    # forward 链默认 drop，放行已建立/相关连接、DNAT 端口转发、ICMPv6，以及下列源接口的流量
+    filterForward = true;
+    extraForwardRules = ''
+      iifname { "br-lan", "wg0", "tun0" } accept
+    '';
+
+    # 端口按接口声明（interfaces.<iface>）；全局列表固定为空，覆盖共享模块追加的全局端口（例如 netdata、easytier）
+    allowedTCPPorts = lib.mkForce [ ];
+    allowedUDPPorts = lib.mkForce [ ];
+
     interfaces.br-lan = {
       allowedTCPPorts = [ 22 ];
       allowedUDPPorts = [ 67 ];

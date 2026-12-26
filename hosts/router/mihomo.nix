@@ -3,7 +3,18 @@ let
   shared = import ../../modules/nixos/mihomo/config.nix;
 
   mihomoConfig = lib.recursiveUpdate shared {
-    dns.listen = "0.0.0.0:7874";
+    dns = {
+      listen = "0.0.0.0:7874";
+      # 本机 system resolver 经 dnsmasq→dnsdist 回到 mihomo 本身，bootstrap 和直连解析使用显式 IP / DoH 地址
+      "default-nameserver" = [
+        "119.29.29.29"
+        "223.5.5.5"
+      ];
+      "direct-nameserver" = [
+        "https://223.5.5.5/dns-query"
+        "https://223.6.6.6/dns-query"
+      ];
+    };
     tun = {
       device = "utun";
       # 交给 mihomo 建立 ip rule、路由表和 utun 地址

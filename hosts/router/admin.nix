@@ -1,5 +1,4 @@
 {
-  config,
   lib,
   pkgs,
   ...
@@ -39,8 +38,5 @@
     };
   };
 
-  # 19999 不从 WAN 进
-  networking.firewall.extraInputRules = ''
-    iifname ${config.networking.nat.externalInterface} th dport 19999 counter reject
-  '';
+  networking.firewall.interfaces.br-lan.allowedTCPPorts = [ 19999 ]; # netdata
 }
