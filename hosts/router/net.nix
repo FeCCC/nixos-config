@@ -4,6 +4,9 @@
   # 用 networkd 管理接口，IPv6 PD 需要
   networking.useNetworkd = true;
 
+  # networkd 重启时保留其他程序（mihomo TUN）加的路由规则
+  systemd.network.config.networkConfig.ManageForeignRoutingPolicyRules = false;
+
   # 避免 resolved 占用 53 端口
   services.resolved.enable = lib.mkForce false;
 
