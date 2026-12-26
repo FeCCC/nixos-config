@@ -16,6 +16,7 @@ in
     ./fail2ban.nix
     ./hermes
     ./easytier.nix
+    ./mdns.nix
     ./mihomo
     ./windows-vm.nix
     ./ssh.nix

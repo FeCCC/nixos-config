@@ -62,16 +62,15 @@
 
       dhcp-range = [ "192.168.0.100,192.168.255.249,255.255.0.0,12h" ];
 
-      # 租约名带上 .local 后缀，内网主机名照旧按 xxx.local 解析
-      domain = "local";
-      # .local 由本机应答，绝不转发给上游
+      # .local 属于 mDNS；避免 .local 查询转发给上游
       local = [ "/local/" ];
     };
   };
 
-  # mDNS：应答 router.local
+  # mDNS：avahi 应答 router.local；nssmdns4 让本机解析 .local 走 mDNS
   services.avahi = {
     enable = true;
+    nssmdns4 = true;
     openFirewall = false;
     settings = {
       server.allow-interfaces = [ "br-lan" ];
