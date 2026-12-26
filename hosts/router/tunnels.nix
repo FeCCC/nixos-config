@@ -1,68 +1,47 @@
-{ config, lib, ... }:
-let
-  wgPeers = [
-    {
-      name = "redmi-k60";
-      publicKey = "sh1zcqUQEe2J7NrbSXwVKCXeQRf0Tr28oimiG4t9Knw=";
-      allowedIPs = [ "10.12.12.3/32" ];
-    }
-    {
-      name = "gn";
-      publicKey = "e7+dhyPW0ZBFppGAbOicqWHF4912m5PenfEjBUoyBGo=";
-      allowedIPs = [ "10.12.12.2/32" ];
-    }
-    {
-      name = "daye";
-      publicKey = "HoxJLWiAJO046pmqvc8JhIJZbeCeXc1izbCEfNniHhU=";
-      allowedIPs = [ "10.12.12.4/32" ];
-    }
-    {
-      name = "thinkbook-x";
-      publicKey = "bhrVttrkjUD1Tpe5/MzerBu5/ZQyALCEqZTmEdnWPDM=";
-      allowedIPs = [ "10.12.0.0/16" ];
-    }
-  ];
-
-  frpEnvTemplate = {
-    content = ''
-      # token 与密码从环境变量注入
-      FRP_TOKEN=${config.sops.placeholder.frp_token}
-      FRP_ADMIN_PWD=${config.sops.placeholder.frp_admin_pwd}
-    '';
-  };
-
-  frpCommon = {
-    serverAddr = config.my_config.fabric.vps;
-    serverPort = 7000;
-    loginFailExit = false;
-    transport.protocol = "tcp";
-    auth = {
-      method = "token";
-      token = "{{ .Envs.FRP_TOKEN }}";
-    };
-    log = {
-      level = "info";
-      maxDays = 7;
-      # 关掉颜色输出
-      disablePrintColor = true;
-    };
-    webServer = {
-      addr = "0.0.0.0";
-      user = "admin";
-      password = "{{ .Envs.FRP_ADMIN_PWD }}";
-    };
-  };
-in
 {
-  # ---------------- WireGuard（内核实现） ----------------
+  config,
+  lib,
+  ...
+}:
+{
+  # WireGuard
+  sops.secrets.wireguard_private_key = { };
+  sops.secrets.wireguard_psk_phone = { };
+  sops.secrets.wireguard_psk_gn = { };
+
   networking.wireguard.interfaces.wg0 = {
     ips = [ "10.12.12.1/16" ];
     listenPort = 51820;
     privateKeyFile = lib.mkDefault config.sops.secrets.wireguard_private_key.path;
-    peers = map (p: p // { persistentKeepalive = 25; }) wgPeers;
+    peers = [
+      {
+        name = "redmi-k60";
+        publicKey = "sh1zcqUQEe2J7NrbSXwVKCXeQRf0Tr28oimiG4t9Knw=";
+        allowedIPs = [ "10.12.12.3/32" ];
+        presharedKeyFile = config.sops.secrets.wireguard_psk_phone.path;
+        persistentKeepalive = 25;
+      }
+      {
+        name = "gn";
+        publicKey = "e7+dhyPW0ZBFppGAbOicqWHF4912m5PenfEjBUoyBGo=";
+        allowedIPs = [ "10.12.12.2/32" ];
+        presharedKeyFile = config.sops.secrets.wireguard_psk_gn.path;
+        persistentKeepalive = 25;
+      }
+      {
+        name = "daye";
+        publicKey = "HoxJLWiAJO046pmqvc8JhIJZbeCeXc1izbCEfNniHhU=";
+        allowedIPs = [ "10.12.12.4/32" ];
+        persistentKeepalive = 25;
+      }
+      {
+        name = "thinkbook-x";
+        publicKey = "bhrVttrkjUD1Tpe5/MzerBu5/ZQyALCEqZTmEdnWPDM=";
+        allowedIPs = [ "10.12.0.0/16" ];
+        persistentKeepalive = 25;
+      }
+    ];
   };
-
-  sops.secrets.wireguard_private_key = { };
 
   networking.firewall.interfaces.${config.networking.nat.externalInterface}.allowedUDPPorts = [
     51820
@@ -121,40 +100,50 @@ in
   # ---------------- frp ----------------
   sops.secrets.frp_token = { };
   sops.secrets.frp_admin_pwd = { };
-  sops.templates."frp-env" = frpEnvTemplate;
+  sops.templates."frp-env" = {
+    content = ''
+      # token 与密码从环境变量注入
+      FRP_TOKEN=${config.sops.placeholder.frp_token}
+      FRP_ADMIN_PWD=${config.sops.placeholder.frp_admin_pwd}
+    '';
+  };
 
-  services.frp.instances = {
-    wireguard = {
-      enable = true;
-      role = "client";
-      environmentFiles = [ config.sops.templates."frp-env".path ];
-      settings = frpCommon // {
-        webServer = frpCommon.webServer // {
-          port = 7401;
-        };
-        # 给 WireGuard 打洞
-        proxies = [
-          {
-            name = "wireguard";
-            type = "udp";
-            localPort = 51820;
-            remotePort = 51820;
-            transport.useEncryption = true;
-            transport.useCompression = true;
-          }
-        ];
+  services.frp.instances.wireguard = {
+    enable = true;
+    role = "client";
+    environmentFiles = [ config.sops.templates."frp-env".path ];
+    settings = {
+      serverAddr = config.my_config.fabric.vps;
+      serverPort = 7000;
+      loginFailExit = false;
+      transport.protocol = "tcp";
+      auth = {
+        method = "token";
+        token = "{{ .Envs.FRP_TOKEN }}";
       };
-    };
-
-    misc = {
-      enable = true;
-      role = "client";
-      environmentFiles = [ config.sops.templates."frp-env".path ];
-      settings = frpCommon // {
-        webServer = frpCommon.webServer // {
-          port = 7400;
-        };
+      log = {
+        level = "info";
+        maxDays = 7;
+        # 关掉颜色输出
+        disablePrintColor = true;
       };
+      webServer = {
+        addr = "0.0.0.0";
+        user = "admin";
+        password = "{{ .Envs.FRP_ADMIN_PWD }}";
+        port = 7401;
+      };
+      # 给 WireGuard 打洞
+      proxies = [
+        {
+          name = "wireguard";
+          type = "udp";
+          localPort = 51820;
+          remotePort = 51820;
+          transport.useEncryption = true;
+          transport.useCompression = true;
+        }
+      ];
     };
   };
 
