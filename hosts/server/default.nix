@@ -21,6 +21,7 @@
   });
 
   networking.firewall.allowedTCPPorts = [
+    25 # 25-SMTP
     80
     443
     222
