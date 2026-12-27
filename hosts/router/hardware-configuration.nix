@@ -50,5 +50,6 @@
   ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
-  hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
+  # 启动早期加载 Intel 微码补丁
+  hardware.cpu.intel.updateMicrocode = true;
 }

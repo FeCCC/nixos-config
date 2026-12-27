@@ -32,7 +32,36 @@
     ];
   };
 
-  boot.kernel.sysctl."net.ipv4.ip_forward" = 1;
+  # 内核网络栈调优：网关承担 NAT 与代理流量，按角色放宽默认值。
+  # nf_conntrack 是模块，开机预加载后 net.netfilter.* sysctl 才存在。
+  boot.kernelModules = [ "nf_conntrack" ];
+  boot.kernel.sysctl = {
+    "net.ipv4.ip_forward" = 1;
+
+    # NAT 连接跟踪表：放宽容积，ESTABLISHED 空闲 2 小时即过期，避免失效会话占满表
+    "net.netfilter.nf_conntrack_max" = 262144;
+    "net.netfilter.nf_conntrack_tcp_timeout_established" = 7440;
+
+    # 多队列收包与软中断预算
+    "net.core.netdev_max_backlog" = 16384;
+    "net.core.netdev_budget" = 600;
+    "net.core.netdev_budget_usecs" = 8000;
+
+    # NAT 与代理连接的源端口池、TCP 监听队列与长连接行为
+    "net.ipv4.ip_local_port_range" = "10240 65000";
+    "net.ipv4.tcp_max_syn_backlog" = 4096;
+    "net.ipv4.tcp_slow_start_after_idle" = 0;
+    "net.ipv4.tcp_fastopen" = 3;
+    "net.ipv4.tcp_mtu_probing" = 1;
+
+    # 邻居表（ARP / NDP）回收阈值，避免设备多时 neighbour table overflow
+    "net.ipv4.neigh.default.gc_thresh1" = 512;
+    "net.ipv4.neigh.default.gc_thresh2" = 2048;
+    "net.ipv4.neigh.default.gc_thresh3" = 4096;
+    "net.ipv6.neigh.default.gc_thresh1" = 512;
+    "net.ipv6.neigh.default.gc_thresh2" = 2048;
+    "net.ipv6.neigh.default.gc_thresh3" = 4096;
+  };
 
   networking.nat = {
     enable = true;
@@ -53,6 +82,18 @@
   };
 
   networking.nftables.enable = true;
+
+  # PPPoE 出口 MTU 小于 LAN：在 postrouting mangle 钩子把转发 TCP 的 MSS 钳到路由 MTU，
+  # 避免 LAN 侧按 1500 协商的大包只能靠对端响应 ICMP frag-needed 才能收敛。
+  networking.nftables.tables."mss-clamp" = {
+    family = "inet";
+    content = ''
+      chain postrouting {
+        type filter hook postrouting priority mangle; policy accept;
+        oifname "pppoe-wan" tcp flags syn tcp option maxseg size set rt mtu
+      }
+    '';
+  };
 
   networking.firewall = {
     enable = true;
