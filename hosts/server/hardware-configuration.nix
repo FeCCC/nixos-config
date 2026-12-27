@@ -14,6 +14,12 @@
       device = "nodev";
     };
   };
+  # zswap
+  boot.kernelParams = [
+    "zswap.enabled=1"
+    "zswap.compressor=zstd"
+  ];
+  boot.kernel.sysctl."vm.swappiness" = 100;
 
   fileSystems."/boot/efi" = {
     device = "/dev/disk/by-uuid/A7EE-E805";
