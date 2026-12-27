@@ -48,7 +48,7 @@
     "net.core.netdev_budget_usecs" = 8000;
 
     # NAT 与代理连接的源端口池、TCP 监听队列与长连接行为
-    "net.ipv4.ip_local_port_range" = "10240 65000";
+    "net.ipv4.ip_local_port_range" = "10240 65001";
     "net.ipv4.tcp_max_syn_backlog" = 4096;
     "net.ipv4.tcp_slow_start_after_idle" = 0;
     "net.ipv4.tcp_fastopen" = 3;
