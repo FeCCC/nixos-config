@@ -50,6 +50,17 @@
   # 把 wg0 当 LAN 成员处理
   networking.firewall.trustedInterfaces = [ "wg0" ];
 
+  # WireGuard 的加密包按 main 表直出 pppoe-wan，不落在 mihomo 的 TUN 表 2022 里；
+  systemd.network.networks."40-wg0".routingPolicyRules = [
+    {
+      Priority = 1; # 紧跟内核 local 规则（0）之后，早于 mihomo auto-route 的 9000+
+      Family = "ipv4";
+      IPProtocol = "udp";
+      SourcePort = 51820;
+      Table = "main";
+    }
+  ];
+
   services.yggdrasil.settings = {
     # 共享配置的 peer 列表照抄，只去掉指向自己的那条
     Peers = lib.mkForce [
