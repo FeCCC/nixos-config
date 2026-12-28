@@ -45,6 +45,8 @@ in
         IPv6SendRA = true;
         # 不收回内网设备的 RA
         IPv6AcceptRA = false;
+        # 让 systemd-resolved 在 br-lan 上应答和查询 mDNS
+        MulticastDNS = true;
       };
 
       dhcpPrefixDelegationConfig = {

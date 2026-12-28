@@ -7,9 +7,6 @@
   # networkd 重启时保留其他程序（mihomo TUN）加的路由规则
   systemd.network.config.networkConfig.ManageForeignRoutingPolicyRules = false;
 
-  # 避免 resolved 占用 53 端口
-  services.resolved.enable = lib.mkForce false;
-
   # 保持 eth* 命名，桥成员才对得上
   networking.usePredictableInterfaceNames = false;
 
