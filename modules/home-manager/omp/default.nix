@@ -77,8 +77,6 @@ in
         + builtins.readFile ../agent-prompts/codebase-memory-mcp.md;
       "omp/agent/RULES.md".text =
         "# 交互纪律\n\n"
-        + builtins.readFile ./rules.extra.md
-        + "\n"
         + builtins.readFile ../agent-prompts/rules.md;
     };
 
