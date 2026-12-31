@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   ...
 }:
 let
@@ -16,7 +17,7 @@ in
       dnsAuthoritativePropagationCheck = true;
       environmentFile = config.sops.templates."acme-env".path;
       postRun = ''
-        CERT_DOMAIN=${domain} /var/lib/cert-deploy.sh
+        CERT_DOMAIN=${domain} ${pkgs.bash}/bin/bash ${config.sops.secrets.cert_deploy_script.path}
       '';
     };
   };
@@ -24,7 +25,13 @@ in
   sops.secrets = {
     tencentcloud_secret_id = { };
     tencentcloud_secret_key = { };
-    deploy_env = { };
+    deploy_env = {
+      sopsFile = ../../secrets/cert-deploy.yaml;
+    };
+    cert_deploy_script = {
+      sopsFile = ../../secrets/cert-deploy.yaml;
+      mode = "0400";
+    };
   };
 
   sops.templates."acme-env" = {

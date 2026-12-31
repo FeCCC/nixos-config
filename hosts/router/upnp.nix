@@ -16,6 +16,9 @@
 
   networking.firewall.interfaces.br-lan = {
     allowedTCPPorts = [ 5000 ]; # UPnP HTTP/SOAP
-    allowedUDPPorts = [ 1900 5351 ]; # SSDP 发现 / NAT-PMP
+    allowedUDPPorts = [
+      1900
+      5351
+    ]; # SSDP 发现 / NAT-PMP
   };
 }
