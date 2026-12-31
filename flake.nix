@@ -120,6 +120,9 @@
 
     # oh-my-pi (omp) — coding agent for the terminal
     llm-agents-nix.url = "github:numtide/llm-agents.nix";
+
+    # Freenet
+    freenet.url = "github:freenet/freenet-core";
   };
 
   outputs =

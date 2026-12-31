@@ -29,6 +29,7 @@
   my_config.hermes-agent.enable = true;
   my_config.hermes-agent.restic.enable = false;
   my_config.windows-vm.enable = false; # dockur/windows
+  my_config.freenet.enable = true;
 
   nixpkgs.hostPlatform = "x86_64-linux";
 }

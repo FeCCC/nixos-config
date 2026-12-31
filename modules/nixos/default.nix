@@ -19,6 +19,7 @@ in
     ./mdns.nix
     ./mihomo
     ./windows-vm.nix
+    ./freenet.nix
     ./ssh.nix
   ]
   ++ scanPacks ../packs "nixos";
