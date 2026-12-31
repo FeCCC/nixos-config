@@ -9,6 +9,7 @@
     ./dns.nix
     ./tunnels.nix
     ./admin.nix
+    ./upnp.nix
   ];
 
   networking.hostName = "router";
