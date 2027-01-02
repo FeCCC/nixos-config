@@ -671,6 +671,8 @@ in
         "DOMAIN-SUFFIX,paypalobjects.com"
         "DOMAIN-SUFFIX,huangguoai.com"
         "DOMAIN-SUFFIX,kagi.com"
+        "DOMAIN-SUFFIX,viture.com"
+        "DOMAIN-SUFFIX,viture.dev"
       ];
     };
     japan = {
