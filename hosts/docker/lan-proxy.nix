@@ -5,15 +5,15 @@
 {
   # 内网入口：容器收下内网请求后按端口转发回宿主；80 与 443 补 PROXY 协议头，其余端口原样直连。
   # 容器与宿主之间走一条私有 veth；内网设备访问容器地址时由本机代答 ARP 并转发。
-  boot.kernel.sysctl."net.ipv4.conf.eth0.proxy_arp" = 1;
+  boot.kernel.sysctl."net.ipv4.conf.enp1s0.proxy_arp" = 1;
 
   # 这条 veth 由容器模块自己创建和配置，别让 NetworkManager 接管（否则会刷掉地址和路由）
   networking.networkmanager.unmanaged = [ "interface-name:ve-lan-proxy" ];
 
   networking.firewall.trustedInterfaces = [ "ve-lan-proxy" ];
   networking.firewall.extraForwardRules = ''
-    iifname "eth0" oifname "ve-lan-proxy" accept
-    iifname "ve-lan-proxy" oifname "eth0" accept
+    iifname "enp1s0" oifname "ve-lan-proxy" accept
+    iifname "ve-lan-proxy" oifname "enp1s0" accept
   '';
 
   containers.lan-proxy = {
